@@ -17,6 +17,7 @@
 │ PERFORMANCE OF THIS SOFTWARE.                                                │
 ╚─────────────────────────────────────────────────────────────────────────────*/
 #include "libc/calls/termios.h"
+#include "libc/calls/syscall_support-sysv.internal.h"
 #include "libc/dce.h"
 #include "libc/sysv/consts/termios.h"
 #include "libc/sysv/errfuns.h"
@@ -32,7 +33,7 @@ uint32_t cfgetispeed(const struct termios *t) {
   if (IsLinux()) {
     return t->c_cflag & CBAUD;
   } else {
-    return t->_c_ispeed;
+    return __baud2linux(t->_c_ispeed);
   }
 }
 
@@ -44,7 +45,7 @@ uint32_t cfgetospeed(const struct termios *t) {
   if (IsLinux()) {
     return t->c_cflag & CBAUD;
   } else {
-    return t->_c_ospeed;
+    return __baud2linux(t->_c_ospeed);
   }
 }
 
@@ -66,7 +67,7 @@ int cfsetospeed(struct termios *t, uint32_t speed) {
       return einval();
     }
   } else {
-    t->_c_ospeed = speed;
+    t->_c_ospeed = __linux2baud(speed);
     return 0;
   }
 }
@@ -87,7 +88,7 @@ int cfsetispeed(struct termios *t, uint32_t speed) {
       return 0;
     }
   } else {
-    t->_c_ispeed = speed;
+    t->_c_ispeed = __linux2baud(speed);
     return 0;
   }
 }

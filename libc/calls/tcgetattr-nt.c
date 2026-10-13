@@ -53,8 +53,8 @@ textwindows int tcgetattr_nt(int fd, struct termios *tio) {
   tio->c_iflag = IUTF8;
   tio->c_lflag = ECHOE;
   tio->c_cflag = CS8 | CREAD;
-  tio->_c_ispeed = B38400;
-  tio->_c_ospeed = B38400;
+  tio->_c_ispeed = B38400_;
+  tio->_c_ospeed = B38400_;
 
   // kNtEnableLineInput and kNtEnableEchoInput only apply to programs
   // that call ReadFile() or ReadConsole(). since we do not use them,

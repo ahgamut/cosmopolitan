@@ -31,6 +31,8 @@ int __statfs2linux(int);
 unsigned __linux2reboothow(unsigned);
 unsigned long __linux2mountflags(unsigned long);
 int __linux2unmountflags(int);
+uint32_t __linux2baud(uint32_t);
+uint32_t __baud2linux(uint32_t);
 int __linux2ioctl(unsigned long);
 int __linux2iflag(int);
 int __linux2map(int);
